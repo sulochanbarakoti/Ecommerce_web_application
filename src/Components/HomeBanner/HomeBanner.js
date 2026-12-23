@@ -2,8 +2,8 @@ import React from "react";
 import "./HomeBanner.css";
 import { Carousel, Image } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import banner1 from "../Assets/home_banner1.jpg";
-import banner2 from "../Assets/home_banner2.jpg";
+import banner1 from "../Assets/home_banner2.jpeg";
+import banner2 from "../Assets/home_banner1.jpeg";
 
 const HomeBanner = () => {
   return (

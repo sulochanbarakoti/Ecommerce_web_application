@@ -1,7 +1,7 @@
 import React from "react";
 import { Container, Image } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import centerBanner from "../Assets/centerBanner.png";
+import centerBanner from "../Assets/centerBanner.jpeg";
 import "./CenterBanner.css";
 
 const CenterBanner = () => {
