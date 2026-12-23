@@ -13,12 +13,11 @@ const getCart = () => {
 
 const ShopContextProvider = (props) => {
   const [cartItems, setCartItems] = useState(getCart());
-  console.log(cartItems);
   const addToCart = (itemId) => {
-    setCartItems((Prev) => ({ ...Prev, [itemId]: Prev[itemId] + 1 }));
+    setCartItems((Prev) => ({ ...Prev, [itemId]: (Prev[itemId] || 0) + 1 }));
   };
   const removeToCart = (itemId) => {
-    setCartItems((Prev) => ({ ...Prev, [itemId]: Prev[itemId] - 1 }));
+    setCartItems((Prev) => ({ ...Prev, [itemId]: Math.max((Prev[itemId] || 0) - 1, 0) }));
   };
 
   const getTotalAmount = () => {

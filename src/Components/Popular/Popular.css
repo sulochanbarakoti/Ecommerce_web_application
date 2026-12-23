@@ -1,1 +1,53 @@
 
+.product-section {
+  padding: 72px 0;
+}
+
+.new-section {
+  background: var(--cream);
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.section-heading p {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.04em;
+}
+
+.section-heading a {
+  margin-bottom: 5px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid #bbb;
+}
+
+.section-heading a span {
+  margin-left: 7px;
+}
+
+@media (max-width: 575px) {
+  .product-section {
+    padding: 48px 0;
+  }
+
+  .product-grid {
+    --bs-gutter-x: 0.75rem;
+  }
+}

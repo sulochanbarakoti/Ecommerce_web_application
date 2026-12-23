@@ -5,21 +5,24 @@ import Items from "../Items/Items";
 
 const NewCollection = () => {
   return (
-    <Container fluid className="mt-4">
-      <Row>
-        <div className="fs-3 fw-bolder" style={{ textAlign: "center" }}>
-          NEW COLLECTIONS
+    <section className="product-section new-section">
+      <Container fluid="lg">
+        <div className="section-heading">
+          <div>
+            <p>Just arrived</p>
+            <h2>New Collection</h2>
+          </div>
+          <a href="/women">Discover more <span>→</span></a>
         </div>
-      </Row>
-      <Row className="mt-3">
-        {/* Map through the array of products and create a new component for each one */}
+        <Row className="product-grid g-4">
         {new_collections.map((item, index) => (
-          <Col key={index}>
+          <Col xs={6} md={3} key={index}>
             <Items product={item} />
           </Col>
         ))}
-      </Row>
-    </Container>
+        </Row>
+      </Container>
+    </section>
   );
 };
 

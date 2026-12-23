@@ -1,13 +1,6 @@
 import React from "react";
-import {
-  Container,
-  Image,
-  Row,
-  Col,
-  Nav,
-  ListGroup,
-  Stack,
-} from "react-bootstrap";
+import { Container, Image, Row, Col } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import logo from "../Assets/logo.png";
 import {
   FaInstagramSquare,
@@ -18,44 +11,43 @@ import "./Footer.css";
 
 const Footer = () => {
   return (
-    <Container>
-      <Row>
-        <Row>
-          <Col className="text-end py-3">
-            <Image src={logo} style={{ width: "auto" }} />
+    <footer className="store-footer">
+      <Container fluid="lg">
+        <Row className="footer-main">
+          <Col lg={5} className="footer-brand">
+            <Link to="/" className="footer-logo">
+              <span><Image src={logo} alt="" /></span>
+              <strong>New<span>Shop</span></strong>
+            </Link>
+            <p>Thoughtful style for every day. Designed to make getting dressed feel effortless.</p>
           </Col>
-          <Col className="fs-3 fw-bold m-auto">New Shop</Col>
+          <Col sm={6} lg={3}>
+            <h3>Shop</h3>
+            <Link to="/women">Women</Link>
+            <Link to="/men">Men</Link>
+            <Link to="/kid">Kids</Link>
+          </Col>
+          <Col sm={6} lg={3}>
+            <h3>Help</h3>
+            <a href="#delivery">Delivery</a>
+            <a href="#returns">Returns</a>
+            <a href="#contact">Contact us</a>
+          </Col>
+          <Col lg={1} className="footer-social">
+            <h3>Follow</h3>
+            <div>
+              <a href="#instagram" aria-label="Instagram"><FaInstagramSquare /></a>
+              <a href="#facebook" aria-label="Facebook"><FaFacebookSquare /></a>
+              <a href="#whatsapp" aria-label="WhatsApp"><FaWhatsappSquare /></a>
+            </div>
+          </Col>
         </Row>
-      </Row>
-      <Row className="fw-bold">
-        <ListGroup horizontal>
-          <ListGroup.Item>Company</ListGroup.Item>
-          <ListGroup.Item>Products</ListGroup.Item>
-          <ListGroup.Item>Offices</ListGroup.Item>
-          <ListGroup.Item>About</ListGroup.Item>
-          <ListGroup.Item>Contact</ListGroup.Item>
-        </ListGroup>
-      </Row>
-      <Row>
-        <ListGroup horizontal>
-          <ListGroup.Item>
-            <FaInstagramSquare size={25} />
-          </ListGroup.Item>
-          <ListGroup.Item>
-            <FaFacebookSquare size={25} />
-          </ListGroup.Item>
-          <ListGroup.Item>
-            <FaWhatsappSquare size={25} />
-          </ListGroup.Item>
-        </ListGroup>
-      </Row>
-      <Row>
-        <hr></hr>
-      </Row>
-      <Row className="justify-content-center fw-bold">
-        Copyright @ 2024 - All Right Reserved.
-      </Row>
-    </Container>
+        <div className="footer-bottom">
+          <span>© 2026 NewShop</span>
+          <span>Privacy · Terms</span>
+        </div>
+      </Container>
+    </footer>
   );
 };
 

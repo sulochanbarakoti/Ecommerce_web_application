@@ -1,102 +1,90 @@
-import React, { useContext } from "react";
-import {
-  Button,
-  Col,
-  Container,
-  Image,
-  Row,
-  Table,
-  Form,
-} from "react-bootstrap";
+import React, { useContext, useState } from "react";
+import { Button, Col, Container, Form, Image, Row } from "react-bootstrap";
 import { ShopContext } from "../Context/ShopContext";
 import { FaTrashAlt } from "react-icons/fa";
 import NavMenu from "../Components/Navbar/NavMenu";
 import Footer from "../Components/Footer/Footer";
+import "./Pages.css";
 
 const Cart = () => {
-  const { getTotalAmount, all_product, removeToCart, cartItems } =
-    useContext(ShopContext);
+  const { getTotalAmount, all_product, removeToCart, cartItems } = useContext(ShopContext);
+  const [promo, setPromo] = useState("");
+  const [promoStatus, setPromoStatus] = useState("");
+  const cartItemsList = all_product.filter((item) => cartItems[item.id] > 0);
+
+  const applyPromo = (event) => {
+    event.preventDefault();
+    setPromoStatus(promo.trim() ? "Promo code submitted" : "Enter a promo code");
+  };
+
   return (
     <div>
       <NavMenu />
-      <Container>
-        <Row className="py-5">
-          {" "}
-          <Table striped bordered hover>
-            <thead>
-              <tr>
-                <th>Products</th>
-                <th>Title</th>
-                <th>Price</th>
-                <th>Quantity</th>
-                <th>Total</th>
-                <th>Remove</th>
-              </tr>
-            </thead>
-            <tbody style={{ verticalAlign: "initial" }}>
-              {all_product
-                .filter((item) => cartItems[item.id] > 0)
-                .map((item, index) => (
-                  <tr key={index}>
-                    <td style={{ textAlign: "center" }}>
-                      <Image
-                        src={item.image}
-                        style={{ height: "75px", width: "auto" }}
-                      />
-                    </td>
-                    <td>{item.name}</td>
-                    <td>${item.new_price}</td>
-                    <td>{cartItems[item.id]}</td>
-                    <td>{item.new_price * cartItems[item.id]}</td>
-                    <td>
-                      <div>
-                        <Button
-                          className="btn-sm btn-danger"
-                          onClick={() => removeToCart(item.id)}
-                        >
-                          <FaTrashAlt />
-                        </Button>
+      <main className="cart-page">
+        <Container fluid="lg">
+          <div className="page-heading">
+            <p>Your selection</p>
+            <h1>Shopping bag</h1>
+          </div>
+
+          {cartItemsList.length === 0 ? (
+            <div className="empty-cart">
+              <h2>Your bag is empty</h2>
+              <p>Discover something new from our latest collection.</p>
+              <Button href="/" className="primary-action">Continue shopping</Button>
+            </div>
+          ) : (
+            <Row className="cart-layout g-5">
+              <Col lg={8}>
+                <div className="cart-items">
+                  {cartItemsList.map((item) => (
+                    <div className="cart-row" key={item.id}>
+                      <Image src={item.image} alt={item.name} />
+                      <div className="cart-item-name">
+                        <h2>{item.name}</h2>
+                        <span>Standard size</span>
                       </div>
-                    </td>
-                  </tr>
-                ))}
-            </tbody>
-          </Table>
-        </Row>
-        <Row>
-          <Col>
-            <div className="fs-3 fw-bolder py-4">Cart Totals</div>
-            <Row>
-              <Col className="fw-semibold text-left">Subtotal</Col>
-              <Col className="fw-semibold text-end">${getTotalAmount()}</Col>
+                      <strong className="cart-unit-price">${item.new_price}</strong>
+                      <div className="cart-quantity">Qty {cartItems[item.id]}</div>
+                      <strong className="cart-line-total">${item.new_price * cartItems[item.id]}</strong>
+                      <button
+                        type="button"
+                        className="remove-item"
+                        onClick={() => removeToCart(item.id)}
+                        aria-label={`Remove ${item.name}`}
+                      >
+                        <FaTrashAlt />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </Col>
+              <Col lg={4}>
+                <aside className="cart-summary">
+                  <h2>Order summary</h2>
+                  <div><span>Subtotal</span><strong>${getTotalAmount()}</strong></div>
+                  <div><span>Shipping</span><strong>Free</strong></div>
+                  <hr />
+                  <div className="summary-total"><span>Total</span><strong>${getTotalAmount()}</strong></div>
+                  <Button className="checkout-button">Proceed to checkout</Button>
+                  <Form className="promo-form" onSubmit={applyPromo}>
+                    <Form.Label>Promo code</Form.Label>
+                    <div>
+                      <Form.Control
+                        value={promo}
+                        onChange={(event) => setPromo(event.target.value)}
+                        placeholder="Enter code"
+                      />
+                      <Button type="submit" variant="dark">Apply</Button>
+                    </div>
+                    {promoStatus && <p className="promo-status">{promoStatus}</p>}
+                  </Form>
+                </aside>
+              </Col>
             </Row>
-            <hr></hr>
-            <Row>
-              <Col className="fw-semibold text-left">Shipping Cost</Col>
-              <Col className="fw-semibold text-end">Free</Col>
-            </Row>
-            <hr></hr>
-            <Row>
-              <Col className="fw-bold text-left">Total</Col>
-              <Col className="fw-bold text-end">${getTotalAmount()}</Col>
-            </Row>
-            <Row className="py-2">
-              <div>
-                <Button variant="danger">PROCEED TO CHECKOUT</Button>
-              </div>
-            </Row>
-          </Col>
-          <Col className="text-center">
-            <div>If you have a promo code, Enter it here</div>
-            <Form>
-              <Row className="align-items-center w-50 stack gap-2 pt-3 m-auto">
-                <Form.Control type="text" placeholder="promo code" />
-                <Button className="btn-sm btn-dark">Submit</Button>
-              </Row>
-            </Form>
-          </Col>
-        </Row>
-      </Container>
+          )}
+        </Container>
+      </main>
       <Footer />
     </div>
   );
